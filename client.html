@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>SSE Client</title>
+  </head>
+  <body>
+    <button onclick="onClick('STATE1')">STATE1</button>
+    <button onclick="onClick('STATE2')">STATE2</button>
+    <button onclick="onClick('STATE3')">STATE3</button>
+    <h1>SSE Client</h1>
+    <div id="log"></div>
+    <script>
+      const log = (msg) => {
+        const d = document.createElement("div");
+        d.textContent = msg;
+        document.getElementById("log").prepend(d);
+      };
+
+      const es = new EventSource("http://localhost:3000/events");
+
+      es.addEventListener("init", (e) => {
+        log("init: " + e.data);
+      });
+
+      es.addEventListener("state-change", (e) => {
+        log("state-change: " + e.data);
+      });
+
+      es.onerror = (err) => {
+        log("EventSource error");
+        console.error(err);
+      };
+
+      const onClick = (state) => {
+        const data = `{ "state": "${state}" }`;
+
+        fetch("http://localhost:3000/state", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json", // Inform the server about the data format
+          },
+          body: data,
+        });
+        log("state changed");
+      };
+
+      // Optional: reconnect logic is automatic by EventSource
+    </script>
+  </body>
+</html>
