@@ -81,7 +81,7 @@ const Login = () => {
             style={buttonStyle}
             onClick={() => onPageTypeChange(PageType.LOGIN)}
           >
-            Я уже смешарик
+            Вернуться в игру
           </p>
         </div>
       )}
@@ -95,6 +95,14 @@ const Login = () => {
           <p style={buttonStyle} onClick={onSubmit}>
             Ввод
           </p>
+          {isError && pageType === PageType.LOGIN && (
+            <p style={{ color: "red" }}>Неверное имя команды</p>
+          )}
+          {isError && pageType === PageType.REG && (
+            <p style={{ color: "red" }}>
+              Команда с таким именем уже существует
+            </p>
+          )}
         </div>
       )}
     </div>

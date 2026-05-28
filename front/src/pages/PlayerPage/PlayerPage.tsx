@@ -1,9 +1,10 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 import { useEffect, useState, type CSSProperties } from "react";
-import { BASE_URL, TEAM_ID_KEY } from "../../App";
+import { AppRoutes, BASE_URL, TEAM_ID_KEY } from "../../App";
 import axios from "axios";
 import useSound from "use-sound";
 import sound from "../../../public/sound.mp3";
+import { useNavigate } from "react-router-dom";
 
 const redButtonStyle: CSSProperties = {
   width: "280px",
@@ -55,6 +56,7 @@ const scoreStyle: CSSProperties = {
 };
 
 const PlayerPage = () => {
+  const navigate = useNavigate();
   const [play] = useSound(sound);
   const [isPressed, setIsPressed] = useState(false);
   const [teamName, setTeamName] = useState("");
@@ -115,7 +117,15 @@ const PlayerPage = () => {
         onTouchEnd={() => setIsPressed(false)}
       ></button>
 
-      {/* <button onClick={() => sessionStorage.clear()}>clear</button> */}
+      <button
+        style={{ marginTop: "300px" }}
+        onClick={() => {
+          sessionStorage.clear();
+          navigate(AppRoutes.LOGIN);
+        }}
+      >
+        оно само сломалось
+      </button>
     </div>
   );
 };

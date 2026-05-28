@@ -57,19 +57,21 @@ export interface AddAnswerRequest {
 }
 
 export enum GameSections {
-  SHOT_IN_THE_DARK = "SHOT_IN_THE_DARK",
-  THINK_EVERY_DAY = "THINK_EVERY_DAY",
+  TRUE_CRIME = "TRUE_CRIME",
+  CINEMA = "CINEMA",
+  ANSWER_AT_RANDOM = "ANSWER_AT_RANDOM",
+  MUSIC = "MUSIC",
+  CONSPIRACY = "CONSPIRACY",
   TRADITIONS = "TRADITIONS",
-  MILLION = "MILLION",
-  WHAT_WHERE = "WHAT_WHERE",
 }
 
 export const gameSectionsNames: Record<GameSections, string> = {
-  [GameSections.SHOT_IN_THE_DARK]: "Пальцем в небо",
-  [GameSections.THINK_EVERY_DAY]: "Думаем каждый день",
+  [GameSections.TRUE_CRIME]: "Трукрайм",
+  [GameSections.CINEMA]: "Кино",
+  [GameSections.ANSWER_AT_RANDOM]: "Пальцем в небо",
+  [GameSections.MUSIC]: "Музыка",
+  [GameSections.CONSPIRACY]: "Теории заговора",
   [GameSections.TRADITIONS]: "Традиционные ценности",
-  [GameSections.MILLION]: "Кто хочет стать зналионером?",
-  [GameSections.WHAT_WHERE]: "Что? Где? А?",
 };
 
 export interface Question {

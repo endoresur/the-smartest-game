@@ -87,16 +87,17 @@ const QTable = () => {
   const [disabledQuestions, setDisabledQuestions] = useState<
     Record<GameSections, string[]>
   >({
-    MILLION: [],
-    SHOT_IN_THE_DARK: [],
-    THINK_EVERY_DAY: [],
+    ANSWER_AT_RANDOM: [],
+    CINEMA: [],
+    TRUE_CRIME: [],
+    MUSIC: [],
+    CONSPIRACY: [],
     TRADITIONS: [],
-    WHAT_WHERE: [],
   });
 
   const getTable = async () => {
     const result = await axios.get<Record<GameSections, Question[]>>(
-      `${BASE_URL}questions`
+      `${BASE_URL}questions`,
     );
     setQuestions(result.data);
   };
@@ -133,33 +134,39 @@ const QTable = () => {
       {!!questions && (
         <>
           <TableLine
-            section={GameSections.SHOT_IN_THE_DARK}
-            questions={questions?.SHOT_IN_THE_DARK}
-            disabledQs={disabledQuestions.SHOT_IN_THE_DARK}
+            section={GameSections.ANSWER_AT_RANDOM}
+            questions={questions?.ANSWER_AT_RANDOM}
+            disabledQs={disabledQuestions.ANSWER_AT_RANDOM}
             onCellClick={onCellClick}
           />
           <TableLine
-            section={GameSections.THINK_EVERY_DAY}
-            questions={questions?.THINK_EVERY_DAY}
-            disabledQs={disabledQuestions.THINK_EVERY_DAY}
+            section={GameSections.CINEMA}
+            questions={questions?.CINEMA}
+            disabledQs={disabledQuestions.CINEMA}
+            onCellClick={onCellClick}
+          />
+          <TableLine
+            section={GameSections.TRUE_CRIME}
+            questions={questions?.TRUE_CRIME}
+            disabledQs={disabledQuestions.TRUE_CRIME}
+            onCellClick={onCellClick}
+          />
+          <TableLine
+            section={GameSections.MUSIC}
+            questions={questions?.MUSIC}
+            disabledQs={disabledQuestions.MUSIC}
+            onCellClick={onCellClick}
+          />
+          <TableLine
+            section={GameSections.CONSPIRACY}
+            questions={questions?.CONSPIRACY}
+            disabledQs={disabledQuestions.CONSPIRACY}
             onCellClick={onCellClick}
           />
           <TableLine
             section={GameSections.TRADITIONS}
             questions={questions?.TRADITIONS}
             disabledQs={disabledQuestions.TRADITIONS}
-            onCellClick={onCellClick}
-          />
-          <TableLine
-            section={GameSections.MILLION}
-            questions={questions?.MILLION}
-            disabledQs={disabledQuestions.MILLION}
-            onCellClick={onCellClick}
-          />
-          <TableLine
-            section={GameSections.WHAT_WHERE}
-            questions={questions?.WHAT_WHERE}
-            disabledQs={disabledQuestions.WHAT_WHERE}
             onCellClick={onCellClick}
           />
         </>

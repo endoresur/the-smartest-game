@@ -18,11 +18,12 @@ export enum GameMode {
 }
 
 export enum GameSections {
-  SHOT_IN_THE_DARK = "SHOT_IN_THE_DARK",
-  THINK_EVERY_DAY = "THINK_EVERY_DAY",
+  TRUE_CRIME = "TRUE_CRIME",
+  CINEMA = "CINEMA",
+  ANSWER_AT_RANDOM = "ANSWER_AT_RANDOM",
+  MUSIC = "MUSIC",
+  CONSPIRACY = "CONSPIRACY",
   TRADITIONS = "TRADITIONS",
-  MILLION = "MILLION",
-  WHAT_WHERE = "WHAT_WHERE",
 }
 
 export interface Question {
